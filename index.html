@@ -171,7 +171,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <header class="hero">
     <div class="trees" aria-hidden="true">🎄 ✨ 🎄</div>
     <h1>クリスマス<br />デジタル<span class="accent">スタンプラリー</span></h1>
-    <p class="lead">まずこのページを開いたままにしてください。各スポットでは、このページ内の「QRを読み取る」ボタンで専用QRコードを読み取る（またはコードを入力する）とスタンプが押されます。<br />8つ全部集めると、完成画像がひらきます。</p>
+    <p class="lead">各スポットのQRコードをスマートフォンの標準カメラで読み取り、表示されたリンクを開くとスタンプが押されます。<br />8つ全部集めると、完成画像がひらきます。</p>
   </header>
 
   <section class="progress-card" aria-label="進捗">
@@ -184,11 +184,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   </section>
 
   <section class="howto" aria-label="あそびかた">
-    <div><span class="n">1</span><p><strong>最初にこのページを開く</strong>（このタブを開いたままにしてね）</p></div>
-    <div><span class="n">2</span><p>各スポットでは、このページ内の<strong>「QRを読み取る」ボタン</strong>で専用QRを読み取る。読めないときは<strong>コード入力</strong>でもOK</p></div>
+    <div><span class="n">1</span><p><strong>各スポットのQRコードを標準カメラで読み取る</strong></p></div>
+    <div><span class="n">2</span><p>表示されたリンクを開く。同じスマートフォン・同じブラウザで参加してね。読めないときは<strong>スタッフに確認</strong>してね。</p></div>
     <div><span class="n">3</span><p>スタンプが押されるよ。<strong>8つ</strong>集めて完成！</p></div>
   </section>
-  <p style="font-size:13px;color:var(--ink2);margin:0 2px 18px">※ Museの共有ページでは、スマホの標準カメラでURL付きQRを開いてもスタンプは自動では押されません（共有ページの仕組み上、URLの <code>?stamp=</code> が中のページに届かないため）。必ずこのページ内の読み取りボタンかコード入力を使ってください。単体HTMLとして外部ホスティングで開いた場合のみ、標準カメラ＋URL形式QRでも自動取得できます。</p>
+  <p style="font-size:13px;color:var(--ink2);margin:0 2px 18px">※ 通常モードの同じブラウザで参加してください。ログインや専用アプリは不要です。</p>
 
   <h2>🎁 スタンプシート</h2>
   <section class="sheet" id="sheet" aria-label="スタンプシート"></section>
@@ -198,7 +198,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     <a class="btn btn-ghost" href="#qr-list">QRコード一覧を見る</a>
     <button type="button" class="btn btn-danger" id="resetBtn">リセット</button>
   </div>
-  <p style="font-size:12.5px;color:var(--ink2);margin:6px 2px 0">※ スポットの専用QR（テキストコードQR）は、このページ内の「カメラでQRを読み取る」専用です。スマホの標準カメラでは開けません。標準カメラで開けるURL形式QRは、単体HTMLとして外部ホスティングに置いた場合にのみ自動取得が働きます。</p>
+  <p style="font-size:12.5px;color:var(--ink2);margin:6px 2px 0">※ 通常はスマートフォンの標準カメラを使用してください。ページ内カメラは予備機能です。</p>
 
   <section class="code-box" id="code-box" aria-label="コードでスタンプを取得">
     <h3>⌨️ コードでスタンプを取得（手入力フォールバック）</h3>
@@ -212,8 +212,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   <h2 id="qr-list">🖨️ QRコード一覧（印刷・掲示用）</h2>
   <div class="qr-toggle" role="tablist" aria-label="QR形式の切替">
-    <button type="button" id="tabText" class="active">テキストコードQR（推奨・主経路）</button>
-    <button type="button" id="tabUrl">URL形式QR（単体HTML公開用）</button>
+    <button type="button" id="tabText">テキストコードQR（予備）</button>
+    <button type="button" id="tabUrl" class="active">URL形式QR（推奨・掲示用）</button>
   </div>
   <p class="qr-panel-note" id="qrPanelNote"></p>
   <div id="urlPanel" style="display:none">
@@ -223,7 +223,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <input type="url" id="baseUrlInput" inputmode="url" autocomplete="off" spellcheck="false" />
       <button type="button" class="btn btn-ghost" id="regenBtn" style="flex:0 1 auto">QRを作り直す</button>
     </div>
-    <p class="note">URL形式QRは、<strong>このHTMLを単体ファイルとして外部の静的ホスティングに置き、トップレベルで開く場合にだけ</strong>自動取得が機能します。その場合は、ベースURL欄を<strong>その外部ホスティング先の公開URL</strong>に貼り替えてから「QRを作り直す」を押してください（Muse共有URLを入れても、共有ページのラッパーの仕組みで <code>?stamp=</code> が届かず機能しません）。初期値はこのページを開いているURLです。各QRには下記の完全なURL文字列がそのまま入っています。</p>
+    <p class="note">掲示用QRにはこの公開サイトのURLが入ります。印刷前に標準カメラで読み取ってください。</p>
   </div>
   </div>
   <section class="qr-grid" id="qrGrid" aria-label="QRコード一覧"></section>
@@ -232,8 +232,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <section class="notes">
     <h3>保存のしくみ・参加について</h3>
     <ul>
-      <li><strong>Museアカウントは不要です。</strong>ログインなしで、どなたでも参加できます。</li>
-      <li><strong>取得方法は3通り:</strong> ①ページ内カメラでテキストコードQRを読む ②コード手入力 ③（単体HTML公開時のみ）URL形式QRを標準カメラで開く。</li>
+      <li><strong>アカウント登録は不要です。</strong>ログインなしで、どなたでも参加できます。</li>
+      <li><strong>取得方法は3通り:</strong> ①標準カメラでURL形式QRを読む（推奨） ②ページ内カメラ ③スタッフから案内されたコードの手入力。</li>
       <li>取得したスタンプは、<strong>あなたのブラウザの localStorage にのみ</strong>保存されます（キー: <code>christmas-stamp-rally-v2</code>）。サーバーには送信・保存されません。</li>
       <li>そのため、<strong>画面を閉じて再訪しても、リロードしても</strong>スタンプは保持されます。別のブラウザ・別の端末では引き継がれません。</li>
       <li>ブラウザの「サイトデータを削除」やプライベートモードでは消える場合があります。</li>
@@ -241,8 +241,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     </ul>
     <h3 style="margin-top:14px">主催者の方へ（印刷時の注意）</h3>
     <ul>
-      <li><strong>掲示にはテキストコードQRを使ってください。</strong>内容は <code>CHRISTMAS-STAMP-1</code> 〜 <code>CHRISTMAS-STAMP-8</code> というテキストで、参加者はこのページ内のカメラで読み取ります。印刷前に、ページ内カメラで試し読みしてスタンプが押されるか確認してください。</li>
-      <li>URL形式QR（<code>?stamp=1</code> 〜 <code>?stamp=8</code>）は単体HTMLを外部ホスティングで公開する場合専用です。その場合のみ、ベースURLをその公開先URLに貼り替えて印刷し直してください。</li>
+      <li><strong>掲示にはURL形式QRを使ってください。</strong>印刷前に標準カメラで読み取り、正しいスタンプが取得できることを確認してください。</li>
+      <li>公開URLは変更せず、各スポットに対応するQRを掲示してください。</li>
     </ul>
   </section>
 
@@ -450,7 +450,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   /* ---------- QR list (text-code = main, URL = standalone hosting) ---------- */
-  var qrMode = "text";
+  var qrMode = "url";
   function baseURL(){
     var v = document.getElementById("baseUrlInput").value.trim();
     return v || (window.location.origin + window.location.pathname);
@@ -475,7 +475,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.getElementById("tabUrl").classList.toggle("active", qrMode === "url");
     grid.innerHTML = "";
     if(qrMode === "text"){
-      note.innerHTML = "<strong>主経路はこちらです。</strong>スポットに掲示するのはこのテキストコードQRです。参加者は、最初にこのページを開き、ページ内の「カメラでQRを読み取る」ボタンで読み取ります。手入力コードとしてもそのまま使えます。";
+      note.innerHTML = "<strong>予備方式です。</strong>通常の掲示にはURL形式QRを使用してください。参加者は、最初にこのページを開き、ページ内の「カメラでQRを読み取る」ボタンで読み取ります。手入力コードとしてもそのまま使えます。";
       SPOTS.forEach(function(sp){
         var code = "CHRISTMAS-STAMP-" + sp.id;
         var card = document.createElement("div");
@@ -492,7 +492,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         b.addEventListener("click", function(){ var id = parseStampId(b.getAttribute("data-test-code")); if(id) acquire(id, "test"); });
       });
     }else{
-      note.innerHTML = "<strong>URL形式QRは単体HTML公開専用です。</strong>このHTMLを外部の静的ホスティングに置いてトップレベルで開く場合に、標準カメラで開くと <code>?stamp=N</code> で自動取得できます。Muse共有ページでは機能しないため、共有ページで配る場合はテキストコードQRを使ってください。";
+      note.innerHTML = "<strong>掲示用QRです。</strong>スマートフォンの標準カメラで読み取ってリンクを開くとスタンプが取得できます。";
       var base = baseURL();
       SPOTS.forEach(function(sp){
         var url = stampURL(base, sp.id);
